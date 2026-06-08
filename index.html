@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="pt" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Café Bar Bóia | Onde o Tejo encontra o seu final de tarde</title>
+    <meta name="description" content="Um café bar único em Alhandra. Desfrute de petiscos premium, cocktails de autor e a melhor vista sobre o rio Tejo.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tejo: {
+                            DEFAULT: '#0f4c5c', // Azul-turquesa escuro (Rio)
+                            light: '#1b6b80',
+                            dark: '#0a3641'
+                        },
+                        sand: {
+                            DEFAULT: '#f5ebe0', // Areia/bege
+                            light: '#faf6f2',
+                            dark: '#e3d5ca'
+                        },
+                        sunset: {
+                            DEFAULT: '#e07a5f', // Laranja-pôr-do-sol
+                            light: '#e89b87',
+                            dark: '#c45c3f'
+                        },
+                        gold: {
+                            DEFAULT: '#d4af37',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'hero-pattern': "linear-gradient(to bottom, rgba(15, 76, 92, 0.4), rgba(10, 54, 65, 0.9)), url('./hero.png')",
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #faf6f2; /* sand-light */
+            color: #0a3641; /* tejo-dark */
+        }
+        
+        /* Smooth reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Glassmorphism utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .glass-dark {
+            background: rgba(10, 54, 65, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12" id="navbar">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass rounded-full px-6 py-3 shadow-sm">
+            <a href="#" class="font-serif font-bold text-2xl text-tejo-dark tracking-tight">Café Bar Bóia.</a>
+            <div class="hidden md:flex space-x-8 items-center">
+                <a href="#experiencia" class="text-sm font-medium text-tejo hover:text-sunset transition-colors">A Experiência</a>
+                <a href="#menu" class="text-sm font-medium text-tejo hover:text-sunset transition-colors">Menu</a>
+                <a href="#testemunhos" class="text-sm font-medium text-tejo hover:text-sunset transition-colors">Testemunhos</a>
+            </div>
+            <a href="#reservas" class="hidden md:inline-flex bg-sunset hover:bg-sunset-dark text-white text-sm font-medium py-2.5 px-6 rounded-full transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                Reservar Mesa
+            </a>
+            <button class="md:hidden text-tejo-dark focus:outline-none" aria-label="Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center justify-center bg-hero-pattern bg-cover bg-center bg-no-repeat bg-fixed">
+        <div class="absolute inset-0 bg-gradient-to-t from-tejo-dark/90 via-tejo/40 to-transparent"></div>
+        
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mt-20">
+            <span class="block text-sand uppercase tracking-widest text-sm font-semibold mb-4 reveal">Alhandra, Portugal</span>
+            <h1 class="font-serif text-5xl md:text-7xl font-bold text-white mb-6 leading-tight drop-shadow-lg reveal" style="transition-delay: 100ms;">
+                Onde o Tejo encontra o <span class="text-sunset-light italic">seu final de tarde</span>.
+            </h1>
+            <p class="text-sand-light text-lg md:text-xl mb-10 max-w-2xl mx-auto font-light leading-relaxed reveal" style="transition-delay: 200ms;">
+                Um café bar único em Alhandra. Desfrute de petiscos premium, cocktails de autor e a melhor vista sobre o rio.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 reveal" style="transition-delay: 300ms;">
+                <a href="#reservas" class="w-full sm:w-auto bg-sunset hover:bg-sunset-dark text-white px-8 py-4 rounded-full font-medium transition-all duration-300 shadow-[0_0_20px_rgba(224,122,95,0.4)] hover:shadow-[0_0_30px_rgba(224,122,95,0.6)] transform hover:-translate-y-1 text-lg">
+                    Reservar uma Mesa
+                </a>
+                <a href="#experiencia" class="w-full sm:w-auto glass text-white hover:bg-white hover:text-tejo-dark px-8 py-4 rounded-full font-medium transition-all duration-300 text-lg">
+                    Descobrir
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-sand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </header>
+
+    <!-- A Experiência Section -->
+    <section id="experiencia" class="py-24 bg-blue-900">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mb-4">A Experiência</h2>
+                <div class="w-24 h-1 bg-sunset mx-auto rounded-full mb-6"></div>
+                <p class="text-white/80 max-w-2xl mx-auto text-lg">Projetado para quem aprecia os pequenos luxos da vida, com o som das águas do Tejo como banda sonora.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 reveal" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-sand rounded-2xl flex items-center justify-center mb-6 text-sunset">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-tejo-dark mb-3">Vista Panorâmica</h3>
+                    <p class="text-gray-600 leading-relaxed">Uma esplanada exclusiva mesmo em cima do Rio Tejo, oferecendo uma vista desimpedida e inesquecível a qualquer hora do dia.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 reveal" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-sand rounded-2xl flex items-center justify-center mb-6 text-sunset">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-tejo-dark mb-3">Menu de Autor</h3>
+                    <p class="text-gray-600 leading-relaxed">De cafés artesanais e brunch recheado a petiscos premium acompanhados pelos nossos cocktails de assinatura.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-3xl p-8 shadow-sm hover:shadow-xl transition-all duration-500 transform hover:-translate-y-2 reveal" style="transition-delay: 300ms;">
+                    <div class="w-16 h-16 bg-sand rounded-2xl flex items-center justify-center mb-6 text-sunset">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-tejo-dark mb-3">Sunset Sessions</h3>
+                    <p class="text-gray-600 leading-relaxed">Música ao vivo, DJ sets e um ambiente descontraído aos fins de semana para celebrar o pôr-do-sol em boa companhia.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O Menu Section -->
+    <section id="menu" class="py-24 bg-sand">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 reveal">
+                <div class="max-w-2xl">
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold text-tejo-dark mb-4">Os Nossos Destaques</h2>
+                    <div class="w-24 h-1 bg-tejo mx-0 rounded-full mb-6"></div>
+                    <p class="text-tejo/80 text-lg">Ingredientes selecionados, sabores autênticos e uma apresentação que enche os olhos antes do paladar.</p>
+                </div>
+                <button class="mt-6 md:mt-0 text-sunset font-medium hover:text-sunset-dark transition-colors inline-flex items-center group">
+                    Ver Menu Completo 
+                    <svg class="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Item 1 -->
+                <div class="group rounded-3xl overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 reveal" style="transition-delay: 100ms;">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="./menu_cheeseboard.png" alt="Tábua de Queijos e Enchidos" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 glass px-3 py-1 rounded-full text-tejo-dark font-semibold text-sm">
+                            €18.00
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-xl font-bold text-tejo-dark mb-2">Tábua Regional</h3>
+                        <p class="text-gray-600 text-sm mb-6">Seleção premium de queijos e enchidos da região, acompanhados de compotas caseiras e tostas artesanais.</p>
+                        <button class="text-tejo text-sm font-medium hover:text-sunset transition-colors">Pedir agora</button>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="group rounded-3xl overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 reveal" style="transition-delay: 200ms;">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="./menu_brunch.png" alt="Brunch do Rio" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 glass px-3 py-1 rounded-full text-tejo-dark font-semibold text-sm">
+                            €15.50
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-xl font-bold text-tejo-dark mb-2">Brunch do Rio</h3>
+                        <p class="text-gray-600 text-sm mb-6">Ovo escalfado em pão de fermentação lenta, abacate, bacon crocante e panquecas com frutos vermelhos.</p>
+                        <button class="text-tejo text-sm font-medium hover:text-sunset transition-colors">Pedir agora</button>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="group rounded-3xl overflow-hidden bg-white shadow-sm hover:shadow-2xl transition-all duration-500 reveal" style="transition-delay: 300ms;">
+                    <div class="relative h-64 overflow-hidden">
+                        <img src="./menu_cocktail.png" alt="Cocktail de Assinatura" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 glass px-3 py-1 rounded-full text-tejo-dark font-semibold text-sm">
+                            €9.00
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="font-serif text-xl font-bold text-tejo-dark mb-2">Bóia Sunset (Cocktail)</h3>
+                        <p class="text-gray-600 text-sm mb-6">A nossa criação de assinatura com gin local, infusão de citrinos, maracujá e um toque de alecrim fresco.</p>
+                        <button class="text-tejo text-sm font-medium hover:text-sunset transition-colors">Pedir agora</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testemunhos -->
+    <section id="testemunhos" class="py-24 bg-tejo-dark text-sand">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-white mb-4">O Que Dizem de Nós</h2>
+                <div class="w-24 h-1 bg-sunset mx-auto rounded-full mb-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="glass-dark p-8 rounded-3xl reveal" style="transition-delay: 100ms;">
+                    <div class="flex text-sunset mb-4">
+                        ★★★★★
+                    </div>
+                    <p class="text-sand-light/90 italic mb-6 leading-relaxed">"O melhor sítio em Alhandra para acabar a tarde. A vista para o rio é deslumbrante e a tábua de queijos estava irrepreensível."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-sand/20 flex items-center justify-center font-serif font-bold text-white mr-3">M</div>
+                        <div>
+                            <h4 class="font-medium text-white text-sm">Maria S.</h4>
+                            <span class="text-xs text-sand/60">Local Guide</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="glass-dark p-8 rounded-3xl reveal" style="transition-delay: 200ms;">
+                    <div class="flex text-sunset mb-4">
+                        ★★★★★
+                    </div>
+                    <p class="text-sand-light/90 italic mb-6 leading-relaxed">"Atendimento 5 estrelas! Experimentem o cocktail Bóia Sunset enquanto ouvem a música ao vivo. Ambiente incrivelmente relaxante."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-sand/20 flex items-center justify-center font-serif font-bold text-white mr-3">J</div>
+                        <div>
+                            <h4 class="font-medium text-white text-sm">João P.</h4>
+                            <span class="text-xs text-sand/60">Visitante de Fim de Semana</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="glass-dark p-8 rounded-3xl reveal" style="transition-delay: 300ms;">
+                    <div class="flex text-sunset mb-4">
+                        ★★★★★
+                    </div>
+                    <p class="text-sand-light/90 italic mb-6 leading-relaxed">"O brunch de domingo tornou-se paragem obrigatória. Sentar na primeira linha a ver os barcos passar não tem preço."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full bg-sand/20 flex items-center justify-center font-serif font-bold text-white mr-3">A</div>
+                        <div>
+                            <h4 class="font-medium text-white text-sm">Ana C.</h4>
+                            <span class="text-xs text-sand/60">Cliente Habitual</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / CTA -->
+    <footer id="reservas" class="bg-tejo pt-20 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-16">
+                <!-- Info & CTA -->
+                <div class="reveal">
+                    <h2 class="font-serif text-4xl font-bold text-white mb-6">Pronto para relaxar?</h2>
+                    <p class="text-sand/80 mb-8 max-w-md text-lg">Reserve a sua mesa com antecedência, especialmente aos fins de semana. Garantimos-lhe o melhor lugar com vista para o rio.</p>
+                    
+                    <div class="bg-white/5 rounded-2xl p-6 mb-8 border border-white/10 backdrop-blur-sm">
+                        <h3 class="text-white font-medium mb-4 flex items-center">
+                            <svg class="w-5 h-5 mr-2 text-sunset" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            Horário de Funcionamento
+                        </h3>
+                        <ul class="text-sand/70 space-y-2 text-sm">
+                            <li class="flex justify-between"><span>Segunda a Quinta:</span> <span>10:00 - 23:00</span></li>
+                            <li class="flex justify-between text-white font-medium"><span>Sexta e Sábado:</span> <span>10:00 - 02:00</span></li>
+                            <li class="flex justify-between"><span>Domingo:</span> <span>10:00 - 22:00</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-sunset hover:bg-sunset-dark text-white px-8 py-3.5 rounded-full font-medium transition-all duration-300 shadow-lg text-center">
+                            Ligar para Reservar
+                        </button>
+                        <button class="bg-white/10 hover:bg-white/20 text-white px-8 py-3.5 rounded-full font-medium transition-all duration-300 border border-white/20 flex items-center justify-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            Como Chegar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Map Placeholder -->
+                <div class="h-96 rounded-3xl overflow-hidden shadow-2xl relative group reveal" style="transition-delay: 200ms;">
+                    <!-- Simulando o mapa com background, numa implementação real usar iframe do Google Maps -->
+                    <div class="absolute inset-0 bg-gray-200">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12399.782877685088!2d-9.018911516131592!3d38.928811899999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd192f7cf533b379%3A0xb35e7c84c1ccce7c!2sAlhandra!5e0!3m2!1spt-PT!2spt!4v1718017200000!5m2!1spt-PT!2spt" width="100%" height="100%" style="border:0; filter: grayscale(20%) contrast(110%);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    
+                    <!-- Overlay address -->
+                    <div class="absolute bottom-4 left-4 right-4 bg-white/90 backdrop-blur p-4 rounded-2xl flex items-start shadow-lg">
+                        <div class="p-2 bg-tejo/10 rounded-full mr-3 text-tejo">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-tejo-dark">Café Bar Bóia</h4>
+                            <p class="text-sm text-gray-600">Passeio Ribeirinho de Alhandra<br>2600-000 Alhandra</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom footer -->
+            <div class="flex flex-col md:flex-row justify-between items-center pt-8 border-t border-white/10 text-sand/50 text-sm">
+                <p>&copy; 2026 Café Bar Bóia. Todos os direitos reservados.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-colors" aria-label="Instagram">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                    </a>
+                    <a href="#" class="hover:text-white transition-colors" aria-label="Facebook">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.469h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.469h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts for interactivity -->
+    <script>
+        // Scroll Animation Observer
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar blur on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('backdrop-blur-md', 'bg-white/30');
+            } else {
+                navbar.classList.remove('backdrop-blur-md', 'bg-white/30');
+            }
+        });
+    </script>
+</body>
+</html>
